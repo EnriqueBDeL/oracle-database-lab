@@ -1,4 +1,4 @@
-# Laboratorio 7 · Respuestas · 
+# Laboratorio 7 · Respuestas · E006
 
 <!--
 CÓMO SE RELLENA
@@ -11,8 +11,11 @@ CÓMO SE RELLENA
 
 ## Parte B · C01 · Más sesiones no es más rendimiento
 1. ¿Cuántas llamadas por segundo y qué p95 tuviste con 1, 2 y 8 sesiones? ¿Qué número de sesiones recomiendas y por qué?
+   Con 1 sesión obtuve 5,1 llamadas/s y p95 de 207,1 ms; con 2, 9,5 llamadas/s y p95 de 303 ms; con 8, 8,0 llamadas/s y p95 de 1.341,1 ms. Recomiendo 2 sesiones: dan más throughput que 8 con mucha menos latencia, y coinciden con `CPU_COUNT=2`. Evidencias: `docs/bitacora/lab7/evidencia/casos/20261125T182107Z_C01_entender.txt`, `.../20261125T183150Z_C01_validar.txt` y `.../20261125T182536Z_C01_diagnosticar.txt`.
 2. ¿Qué evento domina con 8 sesiones y qué significa en Oracle Free?
+   Dominó `resmgr:cpu quantum`, con 229 de 296 muestras (77,4 %); el 22,6 % restante fue `ON CPU`. Es la espera por turno de CPU impuesta por el gestor de recursos: Oracle Free limita la instancia a 2 CPU, así que las sesiones excedentes hacen cola en vez de aumentar el rendimiento. Evidencia: `docs/bitacora/lab7/evidencia/casos/20261125T182536Z_C01_diagnosticar.txt`.
 3. Comprueba la ley de Little (N = X · R) con tus tres medidas.
+   Uso la latencia media `R` (no p95): 1 sesión, `5,1 × 0,190 = 0,97 ≈ 1`; 2 sesiones, `9,5 × 0,2089 = 1,98 ≈ 2`; 8 sesiones, `8,0 × 0,9786 = 7,83 ≈ 8`. Las pequeñas diferencias se deben al redondeo de las medidas. Evidencia: `docs/bitacora/lab7/evidencia/casos/20261125T183218Z_C01_observar.txt`.
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
