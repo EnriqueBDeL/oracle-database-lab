@@ -1,0 +1,24 @@
+== Base de datos ==
+  [OK]    CDB abierta en ARCHIVELOG
+  [OK]    FREEPDB1 abierta sin RESTRICTED
+  [OK]    T6 y T6_APP existen
+  [OK]    banco T6 presente
+  [OK]    sin objetos T6 inválidos
+  [OK]    sin trazas activas
+  [OK]    sin parámetros optimizer cambiados en la PDB
+  [OK]    FRA al 50.7% (menos del 80%)
+== Copia de inicio ==
+  [OK]    copia íntegra: /home/enrique/oracle-database-lab/backups/20261125T175228Z_lab7-inicio
+== Casos evaluables: seis fases con evidencia E006 ==
+  [OK]    60 fases de los diez casos ★ tienen evidencia E006
+== Incidentes y respuestas ==
+  [OK]    INC-605: romper y última verificación sin fallos
+  [OK]    INC-609: romper y última verificación sin fallos
+  [OK]    INC-610: romper y última verificación sin fallos
+  [OK]    respuestas E006, tres incidentes y reflexión presentes
+  [OK]    declaración de IA incluye política y uso de Copilot
+== Archivos candidatos a versionar ==
+  [OK]    sin .env, backups, salidas ni ficheros de base prohibidos entre los archivos candidatos
+  [OK]    sin marcadores no permitidos en archivos candidatos
+
+RESULTADO: TODO OK. Lab 7 listo para revisión.
