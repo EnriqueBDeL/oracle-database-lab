@@ -1,0 +1,17 @@
+== EVIDENCIA alumno=E006 hora=2026-12-02T17:58:09Z origen=t6/C18_validar
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-12-02T17:19:36 scn=6521765
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF FEEDBACK OFF
+
+RESULTADO
+--------------------------------------------------------------------------------------------------------------
+OK    Hay una línea base ACEPTADA y ACTIVA para el informe
+OK    El informe de la aplicación se ejecuta con la línea base
+OK    Y eso SIN tocar las estadísticas del martes (ESTADO sigue sin histograma: NONE)
+OK    SPM conserva el plan del lunes (1767728868); lecturas/ejecución registradas: 5982 con SPM frente a 5924
+el martes
+
