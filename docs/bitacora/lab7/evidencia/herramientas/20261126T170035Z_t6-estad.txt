@@ -1,0 +1,53 @@
+== EVIDENCIA alumno=E006 hora=2026-11-26T17:00:35Z origen=t6/estad
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-26T16:12:56 scn=5466940
+== 1 · Estadísticas de la tabla T6.PEDIDO ==
+
+TABLE_NAME           NUM_ROWS     BLOCKS AVG_ROW_LEN LAST_ANALYZED       STALE LOCKED
+------------------ ---------- ---------- ----------- ------------------- ----- ------
+PEDIDO                1000000       6020          48 2026-11-26 16:59:25 YES
+== 2 · Cambios desde la última recogida (DBA_TAB_MODIFICATIONS; obsoleta si pasan del 10 %) ==
+
+   INSERTS    UPDATES    DELETES TRU PCT_CAMBIO
+---------- ---------- ---------- --- ----------
+         0     133748          0 NO        13.4
+== 3 · Columnas: lo que sabe el optimizador de cada una ==
+
+COLUMN_NAME                    NUM_DISTINCT  NUM_NULLS   DENSITY    BUCKETS HISTOGRAM       LAST_ANALYZED
+------------------------------ ------------ ---------- --------- ---------- --------------- -------------------
+CANAL                                     3          0  0.333333          1 NONE            2026-11-26 16:59:25
+CODIGO_POSTAL                          1000          0  0.001000          1 NONE            2026-11-26 16:59:25
+ESTADO                                    4          0  0.250000          1 NONE            2026-11-26 16:59:25
+FECHA_PEDIDO                        1000000          0  0.000001          1 NONE            2026-11-26 16:59:25
+ID_CLIENTE                           100824          0  0.000010          1 NONE            2026-11-26 16:59:25
+ID_PEDIDO                           1000000          0  0.000001          1 NONE            2026-11-26 16:59:25
+IMPORTE                                 490          0  0.002041          1 NONE            2026-11-26 16:59:25
+SYS_NC00008$                        1000000          0  0.000001          1 NONE            2026-11-26 16:59:25
+== 4 · Extensiones (grupos de columnas y expresiones) ==
+
+EXTENSION_NAME                 EXTENSION                  CREATO
+------------------------------ -------------------------- ------
+SYS_NC00008$                   (SYS_EXTRACT_UTC("FECHA_PE SYSTEM
+                               DIDO"))
+
+== 5 · Estadísticas PENDIENTES (recogidas con PUBLISH = FALSE, aún sin publicar) ==
+== 6 · Historial: versiones anteriores que se pueden restaurar ==
+
+CUANDO
+-------------------
+2026-11-26 16:59:26
+2026-11-25 18:16:50
+== 7 · Preferencias que usará la próxima recogida ==
+
+PREFERENCIA
+-------------
+VALOR
+----------------------------------------------------------------------------------------------------------------------------------
+PUBLISH
+TRUE
+
+METHOD_OPT
+FOR ALL COLUMNS SIZE 1
+
+STALE_PERCENT
+10
+

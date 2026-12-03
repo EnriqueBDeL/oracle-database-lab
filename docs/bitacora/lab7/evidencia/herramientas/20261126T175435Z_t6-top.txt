@@ -1,0 +1,15 @@
+== EVIDENCIA alumno=E006 hora=2026-11-26T17:54:35Z origen=t6/top
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-26T16:12:56 scn=5495824
+== Top 8 sentencias por elapsed (filtro: -) ==
+
+SQL_ID         PLAN_HASH       EJEC SEG_TOTAL    MS_EJEC  GETS_EJEC FILAS_EJEC TEXTO
+------------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------------------
+0c193fvpfa1hu          0          1       3.5     3497.1      69346          1 INSERT INTO t6.c18_snap VALUES ('LUNES_INI
+a09zpa8f607sz 2327803816          1       2.8     2781.7       4086          1 select /*+ opt_param('_optimizer_use_auto_
+121ffmrc95v7g 2542797530       1767       2.2        1.3          7          2 select i.obj#,i.ts#,i.file#,i.block#,i.int
+b39m8n96gxk7c          0          3       1.4      468.4       4194          0 call dbms_autotask_prvt.run_autotask ( :0,
+301s9ujbuk5yt 2571571058          1       1.3     1318.0       5924          1 /* SQL Analyze(0) */ select /*+ full(t) no
+2sxqgx5hx76qr 3312420081      16316       1.3        0.1          3         16 select /*+ rule */ bucket, endpoint, col#,
+ampw9ddqufjd3          0          1       1.3     1272.2      11681          1 begin /*KAPI:capture*/ dbms_auto_index_int
+0sbbcuruzd66f 2239883476      29752       1.0        0.0          3          1 select /*+ rule */ bucket_cnt, row_cnt, ca
+-- Siguiente paso: «t6 plan SQL_ID» para ver el plan real de la que más pesa.

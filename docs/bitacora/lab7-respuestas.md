@@ -19,11 +19,15 @@ CÓMO SE RELLENA
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
+   Con literales hubo 5.047 hard parses, 3.540 ms de análisis y 4.130 ms totales para 5.000 llamadas. Con variables de enlace: 29 hard parses y 190 ms totales; con `CURSOR_SHARING=FORCE`: 28 hard parses y 280 ms totales. Los enlaces dieron el menor tiempo. Evidencias: `docs/bitacora/lab7/evidencia/casos/20261125T183645Z_C03_diagnosticar.txt`, `.../20261125T183713Z_C03_solucionar.txt` y `.../20261125T183758Z_C03_observar.txt`.
 2. ¿Por qué FORCE es un puente y no la solución? ¿Qué ve el DBA en V$SQL que lo delata (FORCE_MATCHING_SIGNATURE)?
+   `FORCE` alivia los análisis, pero sustituye literales en la sesión sin corregir la aplicación; los binds explícitos son la solución duradera y dieron menor tiempo (190 ms frente a 280 ms). En `V$SQL`, una misma `FORCE_MATCHING_SIGNATURE` agrupó 790 `SQL_ID` distintos con 790 ejecuciones: textos literales distintos que Oracle puede hacer coincidir. Con `FORCE`, el SQL aparece con el bind del sistema `:"SYS_B_0"`. Evidencias: `docs/bitacora/lab7/evidencia/casos/20261125T183645Z_C03_diagnosticar.txt` y `.../20261125T183758Z_C03_observar.txt`.
 
 ## Parte C · C04 · El informe que se desborda a TEMP
 1. Bloques de TEMP, tipo de pasada y tiempo del informe antes y después. ¿Qué hacía el disparador de logon?
+   Con la configuración heredada, el informe completo tardó 2.890 ms y escribió/leyó 6.721 bloques de TEMP (52,5 MB); la ordenación hizo 2 pasadas. Tras quitar el disparador y volver a PGA automática, tardó 960 ms sin TEMP; el TOP 100 tardó 110 ms, también sin TEMP. El trigger imponía `WORKAREA_SIZE_POLICY=MANUAL` y `SORT_AREA_SIZE=1 MB` a `T6_INF`. Evidencias: `docs/bitacora/lab7/evidencia/casos/20261125T184002Z_C04_entender.txt`, `.../20261125T184017Z_C04_diagnosticar.txt` y `.../20261125T184216Z_C04_solucionar.txt`.
 2. ¿Por qué el TOP 100 cabe en memoria y el informe completo no?
+   El TOP-N conserva y ordena solo las 100 filas que necesita la pantalla, por eso su área de trabajo queda `OPTIMAL` y usa 0 bloques de TEMP. El informe completo debe ordenar el millón de filas; con la política manual de 1 MB se desbordaba a TEMP y necesitaba dos pasadas. Evidencias: `docs/bitacora/lab7/evidencia/casos/20261125T184017Z_C04_diagnosticar.txt`, `.../20261125T184258Z_C04_validar.txt` y `.../20261125T184306Z_C04_observar.txt`.
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.

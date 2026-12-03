@@ -1,0 +1,11 @@
+== EVIDENCIA alumno=E006 hora=2026-11-26T17:55:04Z origen=t6/awr
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-26T16:12:56 scn=5496456
+
+SQL_ID         PLAN_HASH       EJEC        SEG    MS_EJEC  GETS_EJEC TEXTO
+------------- ---------- ---------- ---------- ---------- ---------- ----------------------------------------
+0c193fvpfa1hu          0          1        3.5    3485.03      69228 INSERT INTO t6.c18_snap VALUES ('LUNES_I
+bxu1s25bf60rv          0          1         .8     847.63      14840 begin prvt_hdm.execute_manual_actions( :
+8hn59jfgw00y7 1767728868         20         .7      37.46       5984 SELECT /* t6_c18_pendientes */ COUNT(*),
+1zb651a37ccgg 3102754926          1         .1      52.29       2892 insert into wrh$_latch (dbid, per_pdb, c
+389k0hwvasbb8 4058582160         36         .1       1.87         19 SELECT /*+ ALL_ROWS */ COUNT(*) FROM SYS
+2pkpuk0vd342z 2243849280          1         .1     125.85          6 insert into wrh$_mvparameter (dbid, per_
