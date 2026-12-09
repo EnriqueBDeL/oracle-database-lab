@@ -1,0 +1,43 @@
+== EVIDENCIA alumno=E006 hora=2026-11-26T17:56:23Z origen=t6/awr
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-26T16:12:56 scn=5497006
+Informe AWR completo: /home/enrique/oracle-database-lab/scripts/t6/salidas/awr_20_21.txt (2120 líneas). Lo esencial:
+Top 10 Foreground Events by Total Wait Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+					   Total Wait	    Avg   % DB Wait
+Event				     Waits Time (sec)	   Wait   time Class
+------------------------------ ----------- ---------- --------- ------ --------
+DB CPU						245.2		  71.7
+resmgr:cpu quantum		       272	   97  356.50ms   28.3 Schedule
+cursor: pin S wait on X 		 4	    0	 7.93ms     .0 Concurre
+log file sync				 6	    0	 3.62ms     .0 Commit
+direct path write			10	    0	 1.88ms     .0 User I/O
+Allocate UGA memory from OS	       114	    0	29.53us     .0 Other
+db file sequential read 		17	    0  164.41us     .0 User I/O
+Disk file operations I/O		21	    0  102.86us     .0 User I/O
+--
+-> SQL ordered by Elapsed Time
+-> SQL ordered by CPU Time
+-> SQL ordered by User I/O Wait Time
+-> SQL ordered by Gets
+-> SQL ordered by Reads
+-> SQL ordered by Physical Reads (UnOptimized)
+-> SQL ordered by Executions
+-> SQL ordered by Parse Calls
+-> SQL ordered by Sharable Memory
+-> SQL ordered by Version Count
+
+
+SQL ordered by Elapsed Time		      DB/Inst: FREE/FREE  Snaps: 20-21
+-> Resources reported for PL/SQL code includes the resources used by all SQL
+   statements called by the code.
+-> % Total DB Time is the Elapsed Time of the SQL statement divided
+   into the Total Database Time multiplied by 100
+-> %Total - Elapsed Time  as a percentage of Total DB time
+-> %CPU   - CPU Time	  as a percentage of Elapsed Time
+-> %IO	  - User I/O Time as a percentage of Elapsed Time
+-> Captured SQL account for   88.0% of Total DB Time (s):	      342
+-> Captured PL/SQL account for	 97.6% of Total DB Time (s):		 342
+
+	Elapsed 		 Elapsed Time
+	Time (s)    Executions	per Exec (s)  %Total   %CPU    %IO    SQL Id
+--

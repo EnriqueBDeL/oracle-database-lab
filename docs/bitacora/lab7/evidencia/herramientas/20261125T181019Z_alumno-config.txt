@@ -1,0 +1,6 @@
+== EVIDENCIA alumno=E006 hora=2026-11-25T18:10:19Z origen=ops/alumno
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-25T17:57:44 scn=5442574
+[OK] ESTUDIANTE=E006
+[OK] login.sql de SQLcl actualizado en la raíz del repositorio
+[OK] glogin.sql de SQL*Plus actualizado en el contenedor oralab-26ai
+Cabecera que llevarán las evidencias:

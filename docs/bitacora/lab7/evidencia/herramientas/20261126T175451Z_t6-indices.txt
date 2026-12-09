@@ -1,0 +1,37 @@
+== EVIDENCIA alumno=E006 hora=2026-11-26T17:54:51Z origen=t6/indices
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-26T16:12:56 scn=5496010
+== 1 · Índices de T6.PEDIDO ==
+
+INDEX_NAME           COLUMNAS                       STATUS     VISIBLE   LEAF_BLOCKS DISTINCT_KEYS CLUSTERING_FACTOR CF PARECE
+-------------------- ------------------------------ ---------- --------- ----------- ------------- ----------------- ------------
+IX_T6_C14_PEND       ESTADO, CANAL, SYS_NC00008$, I VALID      VISIBLE          4084       1000000             63686 INTERMEDIO
+                     MPORTE
+
+IX_T6_PED_CLIENTE    ID_CLIENTE                     VALID      VISIBLE          2216        100824            999118 A FILAS
+IX_T6_PED_CP         CODIGO_POSTAL                  VALID      VISIBLE          2370          1000           1000000 A FILAS
+IX_T6_PED_ESTADO     ESTADO                         VALID      VISIBLE          2205             4             23596 INTERMEDIO
+IX_T6_PED_FECHA      SYS_NC00008$                   VALID      VISIBLE          2933       1000000              5916 A BLOQUES
+PK_T6_PEDIDO         ID_PEDIDO                      VALID      VISIBLE          2088       1000000              5916 A BLOQUES
+== 2 · Redundancia: índices cuyas columnas son el principio de otro índice ==
+
+REDUNDANTE           COLUMNAS                       CUBIERTO_POR
+-------------------- ------------------------------ --------------------
+IX_T6_PED_ESTADO     ESTADO                         IX_T6_C14_PEND
+== 3 · Uso registrado (DBA_INDEX_USAGE) ==
+
+INDEX_NAME              ACCESOS EJECUCIONES LAST_USED
+-------------------- ---------- ----------- -------------------
+IX_T6_PED_CP              57239       58599 2026-11-26 17:35:17
+PK_T6_PEDIDO                803         803 2026-11-25 18:30:04
+== 4 · Selectividad de cada columna (1/distintos) ==
+
+COLUMN_NAME      NUM_DISTINCT PCT_POR_VALOR HISTOGRAM
+---------------- ------------ ------------- ---------------
+ID_PEDIDO             1000000         .0001 NONE
+FECHA_PEDIDO          1000000         .0001 NONE
+SYS_NC00008$          1000000         .0001 NONE
+ID_CLIENTE             100824          .001 NONE
+CODIGO_POSTAL            1000            .1 NONE
+IMPORTE                   490         .2041 NONE
+ESTADO                      4            25 NONE
+CANAL                       3       33.3333 NONE

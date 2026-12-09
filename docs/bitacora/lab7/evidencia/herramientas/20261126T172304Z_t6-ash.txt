@@ -1,0 +1,23 @@
+== EVIDENCIA alumno=E006 hora=2026-11-26T17:23:04Z origen=t6/ash
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-11-26T16:12:56 scn=5478977
+== 1 · Minuto a minuto: sesiones activas medias (muestras / 60) ==
+
+MINUT        AAS     EN_CPU  ESPERANDO
+----- ---------- ---------- ----------
+17:19        1.6         73         23
+17:20       2.85        100         71
+17:21       1.23         56         18
+== 2 · Por SQL_ID, módulo y evento ==
+
+SQL_ID        MODULE           ACTION         EVENTO                               MUESTRAS
+------------- ---------------- -------------- ---------------------------------- ----------
+0dbx7196jdajy tienda_web       C17_V1         ON CPU                                    225
+0dbx7196jdajy tienda_web       C17_V1         resmgr:cpu quantum                         69
+4hyvggxmf6usw tienda_web       C17_V1         resmgr:cpu quantum                         43
+4hyvggxmf6usw tienda_web       C17_V1         ON CPU                                      4
+== 3 · Sesiones bloqueadas por otra (si las hay) ==
+
+       SID BLOQUEADOR EVENTO                               MUESTRAS
+---------- ---------- ---------------------------------- ----------
+       211        172 enq: CR - block range reuse ckpt            1
+       211        172 enq: RO - fast object reuse                 1

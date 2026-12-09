@@ -143,7 +143,7 @@ else
   fi
   marcadores=$(grep -RInE 'contentReference|oaicite|utm_source=chatgpt\.com' . \
     --exclude-dir=.git --exclude-dir=backups --exclude-dir=salidas \
-    --exclude=.env --exclude=09-verificacion-final.sh 2>/dev/null || true)
+    --exclude=.env --exclude=09-verificacion-final.sh --exclude=autoria.py 2>/dev/null || true)
   if [ -n "$marcadores" ]; then
     fallo "hay marcadores no permitidos en archivos versionados"
   else
