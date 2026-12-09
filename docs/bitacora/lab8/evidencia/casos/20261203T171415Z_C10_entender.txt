@@ -1,0 +1,11 @@
+== EVIDENCIA alumno=E006 hora=2026-12-03T17:14:15Z origen=t8/C10_entender
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-12-03T17:04:29 scn=7546632
+
+==================== C10 · entender · los dos médicos piden salir a la vez ====================
+  3.3  DBA | SQL> SELECT medico, de_guardia FROM u8.guardia ORDER BY medico;
+  3.3  DBA | MEDICO     D
+  3.3  DBA | ---------- -
+  3.3  DBA | ALBA       N
+  3.3  DBA | BRUNO      N
+  3.3  DBA | 2 rows selected.
+  3.3       -- Cada uno vio 2 de guardia, cambió SU fila y confirmó: ninguno de guardia y ningún error (write skew)
