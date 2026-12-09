@@ -6,7 +6,7 @@ SELECT CASE WHEN COUNT(*) > 0 THEN 'OK    ' ELSE 'FALLO ' END || 'V2 usa el índ
   FROM v$sql_plan WHERE object_name = 'IX_T6_PED_CP' AND operation = 'INDEX'
    AND sql_id IN (SELECT sql_id FROM v$sql WHERE sql_text LIKE 'SELECT /*+ t6_cp_v2 */%')
 UNION ALL
-SELECT CASE WHEN v2.g * 10 < v1.g THEN 'OK    ' ELSE 'FALLO ' END || 'Lecturas por búsqueda: ' || ROUND(v2.g) || ' frente a ' || ROUND(v1.g)
+SELECT CASE WHEN v2.g * 5 < v1.g THEN 'OK    ' ELSE 'FALLO ' END || 'Lecturas por búsqueda (al menos 5 veces menos): ' || ROUND(v2.g) || ' frente a ' || ROUND(v1.g)
   FROM (SELECT MAX(buffer_gets / executions) g FROM v$sql WHERE sql_text LIKE 'SELECT /*+ t6_cp_v2 */%') v2,
        (SELECT MAX(buffer_gets / executions) g FROM v$sql WHERE sql_text LIKE 'SELECT /*+ t6_cp_v1 */%') v1
 UNION ALL

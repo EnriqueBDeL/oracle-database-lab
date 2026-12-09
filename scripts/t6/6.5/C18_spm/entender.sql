@@ -12,6 +12,6 @@ SELECT CASE WHEN q.snap_id <= s.fin THEN 'LUNES' END AS dia, q.sql_id, q.plan_ha
 UNION ALL
 SELECT 'MARTES', sql_id, plan_hash_value, executions, ROUND(buffer_gets / executions)
   FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND parsing_schema_name = 'T6_APP' AND is_shareable = 'Y';
-PROMPT -- Lectura: el mismo SQL_ID con otro PLAN_HASH_VALUE y varias veces más lecturas por ejecución. Nadie ha tocado
-PROMPT -- el código: ha cambiado el entorno del optimizador (las estadísticas). Es el síntoma de una regresión de plan.
+PROMPT -- Lectura: compara PLAN_HASH_VALUE, lecturas y tiempo del mismo SQL_ID. El plan cambió sin tocar el código:
+PROMPT -- el entorno del optimizador (las estadísticas) cambió. Las lecturas por sí solas no siempre prueban una mejora.
 EXIT

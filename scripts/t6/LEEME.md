@@ -20,7 +20,8 @@ t6 salud                                           # prueba: la caja de herramie
 ```
 
 Si el contenedor está parado: `docker start oralab-26ai` y espera 1 minuto. `instalar.sh` te dice qué falta, si
-falta algo (instancia parada, FREEPDB1 cerrada, FRA llena, ESTUDIANTE sin definir en `config/.env`...).
+falta algo (instancia parada, FREEPDB1 cerrada, FRA llena, `ESTUDIANTE` o `T6_APP_PWD` sin definir en `config/.env`...).
+La contraseña local de `T6_APP` se lee de `T6_APP_PWD`; no se guarda en el kit ni en Git.
 
 ## 2 · Los casos: seis fases, siempre las mismas
 

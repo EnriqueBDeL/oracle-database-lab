@@ -1,0 +1,18 @@
+== EVIDENCIA alumno=E006 hora=2026-12-02T17:57:36Z origen=t6/C18_entender
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-12-02T17:19:36 scn=6521605
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF
+
+DIA      SQL_ID        PLAN_HASH_VALUE       EJEC  GETS_EJEC
+-------- ------------- --------------- ---------- ----------
+LUNES    8hn59jfgw00y7      1767728868         20       5984
+MARTES   8hn59jfgw00y7      2571571058         20       5924
+
+2 rows selected.
+
+-- Lectura: compara PLAN_HASH_VALUE, lecturas y tiempo del mismo SQL_ID. El plan cambió sin tocar el código:
+-- el entorno del optimizador (las estadísticas) cambió. Las lecturas por sí solas no siempre prueban una mejora.

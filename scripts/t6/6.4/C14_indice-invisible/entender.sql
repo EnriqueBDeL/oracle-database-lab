@@ -5,7 +5,7 @@ SET ECHO OFF
 COLUMN medida FORMAT A50
 COLUMN valor FORMAT A20
 SELECT 'Pedidos que muestra el panel' AS medida, TO_CHAR(COUNT(*)) AS valor FROM t6.pedido
- WHERE estado = 'P' AND canal = 'T' AND fecha_pedido >= DATE '2026-01-01'
+ WHERE estado = 'P' AND canal = 'T' AND fecha_pedido >= DATE '2025-10-20'
 UNION ALL
 SELECT 'Pedidos que hay en la tabla', TO_CHAR(COUNT(*)) FROM t6.pedido
 UNION ALL

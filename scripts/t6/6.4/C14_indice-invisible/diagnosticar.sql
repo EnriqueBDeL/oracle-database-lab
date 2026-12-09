@@ -12,8 +12,8 @@ SELECT i.index_name, LISTAGG(c.column_name, ', ') WITHIN GROUP (ORDER BY c.colum
 COLUMN column_name FORMAT A14
 SELECT column_name, num_distinct, histogram FROM dba_tab_col_statistics
  WHERE owner = 'T6' AND table_name = 'PEDIDO' AND column_name IN ('ESTADO', 'CANAL', 'FECHA_PEDIDO');
-PROMPT -- Lectura: TABLE ACCESS FULL con los tres filtros. El índice de ESTADO existe, pero solo con 4 valores y sin
-PROMPT -- histograma el optimizador estima 250 000 filas en P y lo descarta. Ningún índice combina estado, canal y fecha.
-PROMPT -- Propuesta: un índice (estado, canal, fecha_pedido). Primero las igualdades, el rango al final.
-PROMPT -- Fíjate también en E-Rows (unas 25 000) frente a las 2 056 reales: sin histograma, la estimación es una media.
+PROMPT -- Lectura: el plan puede acceder por FECHA, pero filtra ESTADO y CANAL después. Ningún índice combina los tres.
+PROMPT -- Sin histograma, la estimación de ESTADO no refleja bien su distribución. El índice compuesto se prueba aparte.
+PROMPT -- Propuesta: indexar (estado, canal, fecha_pedido) y cubrir IMPORTE al final para evitar visitas a la tabla.
+PROMPT -- Fíjate en E-Rows frente a A-Rows: sin histograma, la estimación de ESTADO es una media.
 EXIT

@@ -8,7 +8,7 @@ EXEC DBMS_STATS.GATHER_TABLE_STATS('T6', 'CLIENTE', method_opt => 'FOR ALL COLUM
 SET TERMOUT OFF
 SELECT /*+ GATHER_PLAN_STATISTICS t6_c08_despues */ c.id_cliente, c.nombre, p.id_pedido, p.importe
   FROM t6.cliente c JOIN t6.pedido p ON p.id_cliente = c.id_cliente
- WHERE c.ciudad = 'Ciudad0042' AND c.comunidad = 'COM09';
+ WHERE c.ciudad = 'Ciudad42' AND c.comunidad = 'COM09';
 SET TERMOUT ON
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(format => 'ALLSTATS LAST +PREDICATE -NOTE'));
 EXIT

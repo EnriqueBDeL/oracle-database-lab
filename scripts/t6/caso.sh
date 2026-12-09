@@ -24,6 +24,7 @@ export NLS_LANG=AMERICAN_AMERICA.AL32UTF8
 mkdir -p salidas
 FASES="provocar entender diagnosticar solucionar validar observar"
 REPO="$(cd "$KIT/../.." && pwd)"
+source "$KIT/_credentials.sh"
 EVID=""
 if [ -f "$REPO/config/.env" ] && [ -d "$REPO/docs" ]; then EVID="$REPO/docs/bitacora/lab7/evidencia/casos"; fi
 
@@ -33,7 +34,13 @@ copiar() {
     || { echo "No puedo copiar el kit al contenedor $CONT (¿está en marcha? docker ps)"; exit 2; }
 }
 filtro() { grep -avE '^(SQL\*Plus: Release|Version [0-9]|Copyright \(c\)|Connected to:|Oracle AI Database|Disconnected from)' | cat -s; }
-sqlfile() { docker exec -e NLS_LANG -w "/tmp/t6/$(dirname "$1")" "$CONT" sqlplus -L / as sysdba @"$(basename "$1")" 2>&1 | filtro; }
+sqlfile() {
+  load_t6_app_password "$REPO" || return $?
+  {
+    printf 'DEFINE PWD_CASO = "%s"\n' "$T6_APP_PWD"
+    printf '@%s\n' "$(basename "$1")"
+  } | docker exec -i -e NLS_LANG -w "/tmp/t6/$(dirname "$1")" "$CONT" sqlplus -s -L / as sysdba 2>&1 | filtro
+}
 
 estudiante() { ( set -a; . "$REPO/config/.env" > /dev/null 2>&1; printf '%s' "${ESTUDIANTE:-}" ); }
 

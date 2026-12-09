@@ -2,13 +2,17 @@
 @@../../_formato
 ALTER SESSION SET CONTAINER = FREEPDB1;
 SET LINESIZE 160 SERVEROUTPUT OFF
-PROMPT == El plan de hoy (cursor en memoria) ==
-SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(
-  (SELECT sql_id FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND ROWNUM = 1),
-  (SELECT MAX(child_number) FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND is_shareable = 'Y'), 'BASIC +ROWS +COST'));
-PROMPT == Los planes que AWR conoce de este SQL (el del lunes sigue ahí) ==
+PROMPT == ¿Sigue el cursor en memoria? Si no, el plan histórico se consulta en AWR ==
+SELECT CASE WHEN COUNT(*) = 0 THEN 'Cursor no está en V$SQL; se consultan los planes históricos de AWR'
+            ELSE 'Cursor(s) disponible(s) en V$SQL: ' || COUNT(*) END AS estado
+  FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND parsing_schema_name = 'T6_APP';
+SELECT sql_id, child_number, plan_hash_value
+  FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND parsing_schema_name = 'T6_APP'
+ ORDER BY last_active_time DESC FETCH FIRST 5 ROWS ONLY;
+PROMPT == Los planes históricos que AWR conoce de este SQL ==
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_WORKLOAD_REPOSITORY(
-  sql_id => (SELECT sql_id FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND ROWNUM = 1),
+  sql_id => (SELECT MAX(sql_id) FROM awr_pdb_sqltext
+              WHERE DBMS_LOB.SUBSTR(sql_text, 50, 1) LIKE 'SELECT /* t6_c18_pendientes */%'),
   format => 'BASIC +ROWS +COST', awr_location => 'AWR_PDB'));
 PROMPT == Lo que cambió: el histograma de ESTADO ha desaparecido en la recogida nocturna ==
 COLUMN column_name FORMAT A12

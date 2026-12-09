@@ -14,7 +14,7 @@ BEGIN
   DBMS_APPLICATION_INFO.SET_MODULE('call_center', 'C14_PANEL');
   FOR i IN 1 .. 30 LOOP
     SELECT /*+ t6_c14_panel */ COUNT(*), SUM(importe) INTO n, s FROM t6.pedido
-     WHERE estado = 'P' AND canal = 'T' AND fecha_pedido >= DATE '2026-01-01';
+     WHERE estado = 'P' AND canal = 'T' AND fecha_pedido >= DATE '2025-10-20';
   END LOOP;
 END;
 /

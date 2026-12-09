@@ -6,7 +6,7 @@ C04	6.2	★	C04_informe-temp	El informe mensual se desborda a TEMP (ordenar sin 
 C05	6.2	-	C05_join-equivocado	Bucles anidados o hash join: el método depende de las filas	10
 C06	6.2	-	C06_funcion-por-fila	Una función PL/SQL llamada un millón de veces	10
 C07	6.3	★	C07_explain-miente	EXPLAIN PLAN dice índice; la ejecución real recorre la tabla	20
-C08	6.3	★	C08_e-rows-a-rows	El optimizador cree 3 filas y son 56 (E-Rows frente a A-Rows)	20
+C08	6.3	★	C08_e-rows-a-rows	El optimizador cree 6 filas y son 99 (E-Rows frente a A-Rows)	20
 C09	6.3	-	C09_rutas-acceso	Las rutas de acceso: del recorrido completo al único acceso por índice	10
 C10	6.3	-	C10_bind-peeking	El valor de la variable importa: bind peeking y cursores adaptativos	10
 C11	6.3	-	C11_plan-adaptativo	El plan cambia de método a mitad de la primera ejecución	10

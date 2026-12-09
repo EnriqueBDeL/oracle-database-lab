@@ -1,0 +1,83 @@
+== EVIDENCIA alumno=E006 hora=2026-12-02T17:56:21Z origen=t6/C18_diagnosticar
+== EVIDENCIA contenedor=05463e4a4f26 dbid=1509902213 arranque=2026-12-02T17:19:36 scn=6520539
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET LINESIZE 160 SERVEROUTPUT OFF
+SYS@FREE> PROMPT == ¿Sigue el cursor en memoria? Si no, el plan histórico se consulta en AWR ==
+== ¿Sigue el cursor en memoria? Si no, el plan histórico se consulta en AWR ==
+SYS@FREE> SELECT CASE WHEN COUNT(*) = 0 THEN 'Cursor no está en V$SQL; se consultan los planes históricos de AWR'
+  2              ELSE 'Cursor(s) disponible(s) en V$SQL: ' || COUNT(*) END AS estado
+  3    FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND parsing_schema_name = 'T6_APP';
+
+ESTADO
+--------------------------------------------------------------------------
+Cursor no está en V$SQL; se consultan los planes históricos de AWR
+
+1 row selected.
+
+SYS@FREE> SELECT sql_id, child_number, plan_hash_value
+  2    FROM v$sql WHERE sql_text LIKE 'SELECT /* t6_c18_pendientes */%' AND parsing_schema_name = 'T6_APP'
+  3   ORDER BY last_active_time DESC FETCH FIRST 5 ROWS ONLY;
+
+no rows selected
+
+SYS@FREE> PROMPT == Los planes históricos que AWR conoce de este SQL ==
+== Los planes históricos que AWR conoce de este SQL ==
+SYS@FREE> SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_WORKLOAD_REPOSITORY(
+  2    sql_id => (SELECT MAX(sql_id) FROM awr_pdb_sqltext
+  3                WHERE DBMS_LOB.SUBSTR(sql_text, 50, 1) LIKE 'SELECT /* t6_c18_pendientes */%'),
+  4    format => 'BASIC +ROWS +COST', awr_location => 'AWR_PDB'));
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID 8hn59jfgw00y7
+--------------------
+SELECT /* t6_c18_pendientes */ COUNT(*), SUM(importe),
+MAX(fecha_pedido) FROM t6.pedido WHERE estado = 'P'
+
+Plan hash value: 1767728868
+
+--------------------------------------------------------------------------------------
+| Id  | Operation                            | Name             | Rows  | Cost (%CPU)|
+--------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                     |                  |       |   775 (100)|
+|   1 |  SORT AGGREGATE                      |                  |     1 |            |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED| PEDIDO           | 29924 |   775   (0)|
+|   3 |    INDEX RANGE SCAN                  | IX_T6_PED_ESTADO | 29924 |    68   (0)|
+--------------------------------------------------------------------------------------
+
+16 rows selected.
+
+SYS@FREE> PROMPT == Lo que cambió: el histograma de ESTADO ha desaparecido en la recogida nocturna ==
+== Lo que cambió: el histograma de ESTADO ha desaparecido en la recogida nocturna ==
+SYS@FREE> COLUMN column_name FORMAT A12
+SYS@FREE> SELECT column_name, num_distinct, histogram, TO_CHAR(last_analyzed, 'HH24:MI:SS') AS analizada
+  2    FROM dba_tab_col_statistics WHERE owner = 'T6' AND table_name = 'PEDIDO' AND column_name = 'ESTADO';
+
+COLUMN_NAME  NUM_DISTINCT HISTOGRAM       ANALIZAD
+------------ ------------ --------------- --------
+ESTADO                  4 NONE            17:42:33
+
+1 row selected.
+
+SYS@FREE> SELECT TO_CHAR(stats_update_time, 'YYYY-MM-DD HH24:MI:SS') AS recogidas FROM dba_tab_stats_history
+  2   WHERE owner = 'T6' AND table_name = 'PEDIDO' ORDER BY stats_update_time DESC FETCH FIRST 3 ROWS ONLY;
+
+RECOGIDAS
+-------------------
+2026-11-26 17:42:35
+2026-11-26 17:42:21
+2026-11-26 17:36:04
+
+3 rows selected.
+
+SYS@FREE> PROMPT -- Lectura: sin histograma, ESTADO = 'P' se estima en 1/4 de la tabla (250 000) y el optimizador prefiere
+-- Lectura: sin histograma, ESTADO = 'P' se estima en 1/4 de la tabla (250 000) y el optimizador prefiere
+SYS@FREE> PROMPT -- recorrerla entera. Con histograma sabe que son 20 000 y usa el índice. Arreglar las estadísticas es una
+-- recorrerla entera. Con histograma sabe que son 20 000 y usa el índice. Arreglar las estadísticas es una
+SYS@FREE> PROMPT -- solución (C13); SPM es la otra: que el plan probado no se pierda aunque el entorno vuelva a cambiar.
+-- solución (C13); SPM es la otra: que el plan probado no se pierda aunque el entorno vuelva a cambiar.
+SYS@FREE> EXIT

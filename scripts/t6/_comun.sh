@@ -1,7 +1,10 @@
-# _comun.sh · funciones del kit del Tema 6 para los pasos .sh (se carga con: source "$(dirname "$0")/../../_comun.sh")
+# _comun.sh · funciones del kit del Tema 6 para los pasos .sh
+KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$KIT/../.." && pwd)"
+source "$KIT/_credentials.sh"
+load_t6_app_password "$REPO" || exit $?
 CONT="${CONT_NAME:-oralab-26ai}"
-PWD_CASO='Casos_T6#2026x'          # la misma que DEFINE PWD_CASO en _formato.sql (cuenta T6_APP, solo para el aula)
-APP="t6_app/\"${PWD_CASO}\"@//localhost:1521/freepdb1"
+APP="t6_app/\"${T6_APP_PWD}\"@//localhost:1521/freepdb1"
 export NLS_LANG=AMERICAN_AMERICA.AL32UTF8
 N_SES=0
 

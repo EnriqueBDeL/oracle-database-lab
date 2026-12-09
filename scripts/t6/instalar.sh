@@ -7,6 +7,7 @@
 set -uo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$KIT/../.." && pwd)"
+source "$KIT/_credentials.sh"
 CONT="${CONT_NAME:-oralab-26ai}"
 export NLS_LANG=AMERICAN_AMERICA.AL32UTF8
 ok()   { printf '  [OK]    %s\n' "$1"; }
@@ -47,6 +48,12 @@ if [ -f "$REPO/config/.env" ] && [ -d "$REPO/docs" ]; then
 else
   aviso "el kit no está en scripts/t6 de tu repositorio: funciona, pero NO genera evidencias del Lab 7"
 fi
+if load_t6_app_password "$REPO" > /dev/null 2>&1; then
+  ok "credencial T6_APP configurada (no se muestra)"
+else
+  mal "falta T6_APP_PWD en config/.env" "añade localmente la contraseña del banco T6; no la compartas ni la versionas"
+fi
+unset T6_APP_PWD
 
 echo "== 4 · Alias en ~/.bashrc =="
 chmod +x "$KIT"/*.sh 2> /dev/null

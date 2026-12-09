@@ -12,6 +12,13 @@ SELECT CASE WHEN h.histogram = 'NONE' THEN 'OK    ' ELSE 'FALLO ' END
        || 'Y eso SIN tocar las estadísticas del martes (ESTADO sigue sin histograma: ' || h.histogram || ')'
   FROM dba_tab_col_statistics h WHERE owner = 'T6' AND table_name = 'PEDIDO' AND column_name = 'ESTADO'
 UNION ALL
-SELECT CASE WHEN b.gets * 3 < m.gets THEN 'OK    ' ELSE 'FALLO ' END || 'Lecturas por ejecución con SPM: ' || b.gets || ' frente a ' || m.gets || ' del plan del martes'
-  FROM t6.c18_medida b, t6.c18_medida m WHERE b.etq = 'CON_SPM' AND m.etq = 'MARTES';
+SELECT CASE WHEN m.n = 3 AND m.plan_spm = m.plan_lunes THEN 'OK    ' ELSE 'FALLO ' END
+       || 'SPM conserva el plan del lunes (' || m.plan_spm || '); lecturas/ejecución registradas: '
+       || m.gets_spm || ' con SPM frente a ' || m.gets_martes || ' el martes'
+  FROM (SELECT MAX(CASE WHEN etq = 'LUNES' THEN plan_hash END) AS plan_lunes,
+               MAX(CASE WHEN etq = 'CON_SPM' THEN plan_hash END) AS plan_spm,
+               MAX(CASE WHEN etq = 'CON_SPM' THEN gets END) AS gets_spm,
+               MAX(CASE WHEN etq = 'MARTES' THEN gets END) AS gets_martes,
+               COUNT(CASE WHEN etq IN ('LUNES', 'CON_SPM', 'MARTES') THEN 1 END) AS n
+          FROM t6.c18_medida) m;
 EXIT

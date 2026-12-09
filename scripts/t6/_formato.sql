@@ -44,8 +44,7 @@ COLUMN grantor         FORMAT A14
 COLUMN privilege       FORMAT A16
 COLUMN table_name      FORMAT A18
 COLUMN role            FORMAT A20
--- Cuenta de la aplicación del kit (T6_APP): solo para el contenedor del aula; 99_limpiar.sql la borra
-DEFINE PWD_CASO = "Casos_T6#2026x"
+-- PWD_CASO se inyecta desde config/.env por caso.sh; nunca guardar la clave en el kit.
 -- Columnas propias de la Unidad 6 (rendimiento)
 COLUMN sql_id          FORMAT A13
 COLUMN stat_name       FORMAT A32
