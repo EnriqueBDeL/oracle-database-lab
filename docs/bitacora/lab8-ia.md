@@ -86,3 +86,24 @@ rellename esto diciendo que me ayduaste a entender que hacer, recordar por dodne
 - **Propósito (para qué lo necesitaba):** Saber cómo avanzar en los casos, resolver errores de comandos y comprender qué hacer y cómo realizarlo.
 - **Qué hace (con mis palabras):** Me ayudó a entender qué debía hacer, recordar por dónde ir, corregir errores, dar formato a comandos con caracteres incorrectos y comprender cómo realizar los pasos.
 - **Evidencia de ejecución:** Evidencias de los casos en `docs/bitacora/lab8/evidencia/casos/`, incluidas `20261203T170208Z_C05_entender.txt`, `20261203T170335Z_C06_validar.txt`, `20261203T170443Z_C12_validar.txt`, `20261203T170511Z_C15_validar.txt`, `20261203T171356Z_C07_validar.txt`, `20261203T171406Z_C08_validar.txt`, `20261203T171433Z_C10_validar.txt` y `20261203T171455Z_C11_validar.txt`.
+
+## Entrada 6
+- **Herramienta:** GitHub Copilot en VS Code
+- **Prompt (literal, fragmento relevante):**
+```text
+puedes editarme [lab8-ia.md] y poner que te pedi ayuda dese github para arreglar un PR que mostraba:
+
+Merge remote-tracking branch 'origin/main' into conc/8-concurrencia
+# Conflicts:
+#	.gitignore
+#	config/.env.example
+#	docs/bitacora/lab7-ia.md
+#	docs/bitacora/lab7-respuestas.md
+#	scripts/lab7/09-verificacion-final.sh
+#	... (también aparecían varios archivos de scripts/lab7 y scripts/t6)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** El mensaje de GitHub con los conflictos del PR #22 y el resultado del merge.
+- **Dónde lo usé (parte, script o pregunta):** Gestión del PR del Lab 8 en GitHub y actualización local de la rama `main`.
+- **Propósito (para qué lo necesitaba):** Entender qué significaban los conflictos que impedían integrar mi rama con `main` y dejar constancia de la ayuda recibida.
+- **Qué hace (con mis palabras):** Copilot me explicó que Git no podía combinar automáticamente los cambios porque ambas ramas habían modificado algunos de los mismos archivos. Intentó abrir el PR en un espacio de trabajo local, pero esa preparación falló; no llegó a editar ni resolver los conflictos. Yo los resolví en GitHub. Después, Copilot me indicó cómo actualizar `main` y cómo conservar los archivos `.ora` locales que impedían cambiar de rama.
+- **Evidencia de ejecución:** PR #22, el error de preparación del espacio de trabajo (`Could not reset index file to revision 'HEAD'`) y las salidas de Git compartidas en la conversación. No se generó código ejecutable para resolver los conflictos.
